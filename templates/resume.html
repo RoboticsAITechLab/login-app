@@ -1,0 +1,51 @@
+{% extends 'layout.html' %}
+
+{% block title %}Resume - {{ resume.name }}{% endblock %}
+
+{% block content %}
+<div class="resume-container p-4 bg-white">
+  <div class="row">
+    <div class="col-md-4 pe-4">
+      <div class="border-bottom mb-3">
+        <h2 class="mb-0">{{ resume.name }}</h2>
+        <div class="text-muted">{{ resume.title }}</div>
+      </div>
+
+      <div class="mb-3">
+        <h6 class="text-uppercase text-muted small">Skills</h6>
+        <ul class="list-unstyled">{% for s in skills %}<li>• {{ s }}</li>{% endfor %}</ul>
+      </div>
+
+      <div class="mb-3">
+        <h6 class="text-uppercase text-muted small">Education</h6>
+        {% for e in resume.education %}
+        <div class="mb-2">
+          <strong>{{ e.degree }}</strong>
+          <div class="text-muted small">{{ e.school }} • {{ e.dates }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <div class="mb-3">
+        <h6 class="text-uppercase text-muted small">Summary</h6>
+        <p>{{ resume.summary }}</p>
+      </div>
+
+      <div>
+        <h6 class="text-uppercase text-muted small">Experience</h6>
+        {% for exp in resume.experiences %}
+        <div class="mb-3">
+          <div class="d-flex justify-content-between">
+            <div><strong>{{ exp.role }}</strong> — <span class="text-muted">{{ exp.company }}</span></div>
+            <div class="text-muted small">{{ exp.dates }}</div>
+          </div>
+          <div class="mt-1">{{ exp.details }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends 'layout.html' %}
+
+{% block title %}Editor - Resume UI{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-7">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h4 class="mb-3">Resume Editor</h4>
+        <form method="post" id="resume-form">
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input name="name" class="form-control" value="{{ resume.name }}" placeholder="Jane Doe" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input name="title" class="form-control" value="{{ resume.title }}" placeholder="Senior Software Engineer">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Summary</label>
+            <textarea name="summary" class="form-control" rows="3" placeholder="Write a one-paragraph professional summary">{{ resume.summary }}</textarea>
+          </div>
+
+          <h5>Experiences</h5>
+          <div id="experiences">
+            {% for exp in resume.experiences %}
+            <div class="exp-item mb-3 border rounded p-2">
+              <div class="row g-2">
+                <div class="col-md-5"><input name="exp_role_{{ loop.index }}" class="form-control" placeholder="Role" value="{{ exp.role }}"></div>
+                <div class="col-md-4"><input name="exp_company_{{ loop.index }}" class="form-control" placeholder="Company" value="{{ exp.company }}"></div>
+                <div class="col-md-3"><input name="exp_dates_{{ loop.index }}" class="form-control" placeholder="Dates" value="{{ exp.dates }}"></div>
+              </div>
+              <div class="mt-2"><textarea name="exp_details_{{ loop.index }}" class="form-control" placeholder="Details" rows="2">{{ exp.details }}</textarea></div>
+            </div>
+            {% endfor %}
+          </div>
+          <div class="mb-3">
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="add-exp">Add Experience</button>
+          </div>
+
+          <h5>Education</h5>
+          <div id="education">
+            {% for edu in resume.education %}
+            <div class="edu-item mb-3 border rounded p-2">
+              <div class="row g-2">
+                <div class="col-md-5"><input name="edu_degree_{{ loop.index }}" class="form-control" placeholder="Degree" value="{{ edu.degree }}"></div>
+                <div class="col-md-4"><input name="edu_school_{{ loop.index }}" class="form-control" placeholder="School" value="{{ edu.school }}"></div>
+                <div class="col-md-3"><input name="edu_dates_{{ loop.index }}" class="form-control" placeholder="Dates" value="{{ edu.dates }}"></div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          <div class="mb-3">
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="add-edu">Add Education</button>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Skills (comma separated)</label>
+            <input name="skills" class="form-control" value="{{ resume.skills }}" placeholder="Python, Flask, SQL, AWS">
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Save & Preview</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('preview') }}">Preview Current</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h5>Quick Tips</h5>
+        <ul>
+          <li>Keep summary concise and results-focused.</li>
+          <li>Use numbers to highlight achievements.</li>
+          <li>Limit the resume to one or two pages for clarity.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="mb-2">Live Preview</h5>
+        <iframe src="{{ url_for('preview') }}" class="preview-iframe" title="Preview"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let expCount = document.querySelectorAll('#experiences .exp-item').length;
+let eduCount = document.querySelectorAll('#education .edu-item').length;
+document.getElementById('add-exp').addEventListener('click', ()=>{
+  expCount += 1;
+  const container = document.getElementById('experiences');
+  const div = document.createElement('div');
+  div.className = 'exp-item mb-3 border rounded p-2';
+  div.innerHTML = `
+    <div class="row g-2">
+      <div class="col-md-5"><input name="exp_role_${expCount}" class="form-control" placeholder="Role"></div>
+      <div class="col-md-4"><input name="exp_company_${expCount}" class="form-control" placeholder="Company"></div>
+      <div class="col-md-3"><input name="exp_dates_${expCount}" class="form-control" placeholder="Dates"></div>
+    </div>
+    <div class="mt-2"><textarea name="exp_details_${expCount}" class="form-control" placeholder="Details" rows="2"></textarea></div>
+  `;
+  container.appendChild(div);
+});
+
+document.getElementById('add-edu').addEventListener('click', ()=>{
+  eduCount += 1;
+  const container = document.getElementById('education');
+  const div = document.createElement('div');
+  div.className = 'edu-item mb-3 border rounded p-2';
+  div.innerHTML = `
+    <div class="row g-2">
+      <div class="col-md-5"><input name="edu_degree_${eduCount}" class="form-control" placeholder="Degree"></div>
+      <div class="col-md-4"><input name="edu_school_${eduCount}" class="form-control" placeholder="School"></div>
+      <div class="col-md-3"><input name="edu_dates_${eduCount}" class="form-control" placeholder="Dates"></div>
+    </div>
+  `;
+  container.appendChild(div);
+});
+</script>
+
+{% endblock %}
